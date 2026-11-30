@@ -1,0 +1,7 @@
+project_id = "fquzkyexdayimnlqdzje"
+[functions.social]
+verify_jwt = false
+[functions.oauth-callback]
+verify_jwt = false
+[functions.meta-webhook]
+verify_jwt = false

@@ -1,0 +1,27 @@
+name: Verify Barracks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+        env:
+          VITE_SUPABASE_URL: https://fquzkyexdayimnlqdzje.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_NTcwmk2tD4AnBy4Q2d1q9w_3Y4DAM0X
+      - uses: actions/upload-artifact@v4
+        with:
+          name: barracks-frontend
+          path: dist
+          if-no-files-found: error
