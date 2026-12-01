@@ -10,7 +10,13 @@ import {
   Navigate,
 } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { signIn, googleSignIn, resetPassword, signOut } from "./auth";
+import {
+  signIn,
+  googleSignIn,
+  facebookSignIn,
+  resetPassword,
+  signOut,
+} from "./auth";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -283,6 +289,13 @@ function SignIn() {
           onClick={() => googleSignIn().catch((e) => setError(e.message))}
         >
           Continue with Google
+        </button>
+        <button
+          className="wide"
+          disabled={!liveReady}
+          onClick={() => facebookSignIn().catch((e) => setError(e.message))}
+        >
+          Continue with Facebook
         </button>
         <div className="inline">
           <button

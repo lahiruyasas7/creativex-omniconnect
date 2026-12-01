@@ -28,6 +28,18 @@ export async function googleSignIn() {
   if (error) throw error;
 }
 
+export async function facebookSignIn() {
+  if (!supabase) return;
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "facebook",
+    options: {
+      redirectTo: location.origin + location.pathname,
+      scopes: "email,public_profile",
+    },
+  });
+  if (error) throw error;
+}
+
 export async function resetPassword(email: string) {
   if (!supabase) return;
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
